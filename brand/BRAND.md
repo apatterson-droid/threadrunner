@@ -2,7 +2,7 @@
 
 The feel: a 90s Saturday-morning chase cartoon. Flat cel-painted desert under a big blue sky, red-rock mesas, a dust cloud kicked up behind, speed lines, chunky outlines, hard drop shadows. Fast and a bit goofy, never sloppy.
 
-The scene borrows the *genre* (desert chase cartoons), not any character. The mascot is our own: a spool of thread.
+The scene borrows the *genre* (desert chase cartoons), not any character. The mascot is our own: Dash, an Australian emu.
 
 ## Files
 
@@ -10,7 +10,7 @@ The scene borrows the *genre* (desert chase cartoons), not any character. The ma
 | --- | --- |
 | `icon.svg` / `icon-512.png` | Square app icon (Slack app icon, favicon, social avatar). Full-bleed background, no text, safe for rounded-corner crops. |
 | `logo.svg` | Full logo: mascot + wordmark + tagline on a sky-and-desert "sticker" badge with a dashed ink border. 1200×360. |
-| `mascot.svg` | Bobbin alone, transparent background, for light surfaces. |
+| `mascot.svg` | Dash alone, transparent background, for light surfaces. |
 
 The PNG was exported from `icon.svg` with headless Google Chrome (`--headless=new --screenshot`, 512×512 window, scale factor 1). To re-export larger (Slack accepts 512–2000 px), change the window size and the `<img>` size together.
 
@@ -35,7 +35,7 @@ The PNG was exported from `icon.svg` with headless Google Chrome (`--headless=ne
 | Teal Ink | `#00756C` | Teal text on light (5.2:1 on Paper) |
 | Mint Glow | `#7FF5E6` | Tagline / teal text on dark |
 | Sunset Orange | `#FF6B2C` | Wordmark gradient bottom |
-| Mustard | `#FFC93C` | Spool flanges, borders, highlight blocks (Night Indigo text on it: 10.4:1) |
+| Mustard | `#FFC93C` | Borders, step badges, highlight blocks (Night Indigo text on it: 10.4:1) |
 | Paper | `#FFF6E5` | Light background |
 | Ink | `#1B1730` | Body text on light (16:1 on Paper) |
 | Midnight | `#16132B` | Dark-mode background |
@@ -50,11 +50,11 @@ Rules: body text is always Ink on Paper or Paper on Midnight/Indigo. Hot Magenta
 
 The Worker's pages use the fallback stacks only, so they make no third-party font requests (faster, and nothing new to declare in the privacy policy). Self-host Bungee/Space Mono later if you want the exact look.
 
-## Mascot: Bobbin
+## Mascot: Dash the emu
 
-Bobbin is a spool of hot-magenta thread with mustard flanges, big determined cartoon eyes and a grin, skinny ink-line arms and legs, white cartoon hands and teal sneakers. Always mid-leap, legs in a full stretch, leaning forward ~16°, a pink thread trailing behind in a wave (the "thread" being run), with speed lines and a dust cloud. Typical backdrop: blue cartoon sky, wispy cel clouds, red-rock mesas, sandy floor.
+Dash is a cartoon emu: a round, shaggy chocolate-brown feather body (`#8B5A2B`, shade `#6B3F1D`) with a zig-zag fringe, a spiky tail tuft, a tiny drooping wing, a long tan neck (`#D8B27A`), a small head with a few scruffy feathers swept *back*, a short dark slate beak (`#3A2E4A`), one big determined eye and a grin. Grey legs, teal sneakers with a white stripe. A pink thread is looped round the neck like a scarf and streams out behind (the "thread" being run). Always mid-sprint, legs in a full stretch, with speed lines and a dust cloud. Backdrop: blue cartoon sky, wispy cel clouds, red-rock mesas, sandy floor.
 
-Bobbin is a spool, not a bird. Keep it that way.
+What keeps Dash an emu and clearly ours: shaggy brown body, no crest, dark beak, sneakers and thread scarf. Keep all of those.
 
 ## Voice
 
@@ -71,7 +71,7 @@ Do
 
 Don't (trademark guardrails)
 
-- Don't draw a roadrunner or any bird mascot, even "inspired by" one, and don't imitate the Looney Tunes Road Runner: no blue/purple crested bird, no "Meep meep"/"beep beep", no ACME, no coyote, no anvils/rockets-on-roller-skates gags, no Warner Bros. shield or lettering style.
+- Don't turn Dash into a roadrunner or imitate the Looney Tunes Road Runner: no head crest or plume, no blue/purple plumage, no yellow-orange beak, no bare orange running feet, no "Meep meep"/"beep beep", no ACME, no coyote, no anvils/rocket gags, no Warner Bros. shield or lettering style.
 - Don't use Slack's marks or look: no hashtag/octothorpe logo, no four-color pinwheel, no aubergine `#4A154B` as a brand color. Use the official "Add to Slack" button only as supplied, unmodified.
 - Don't use Anthropic's or Claude's marks: no Claude starburst/spark, no Claude terracotta as a brand color, no "Claude" in the logo or app name. Mention "Claude Code" only in plain text to describe what the app works with, alongside the non-affiliation note.
 - Don't stretch, recolor or re-letter the logo; don't put the wordmark on busy photos.
