@@ -1,0 +1,61 @@
+# Slack Marketplace readiness — Threadrunner
+
+Checked against Slack's "Submission guidelines and requirements" (docs.slack.dev, read 2026-11-29). Slack can change these, so re-read them before submitting.
+
+## Gate: usage minimum
+- [ ] **10+ active workspaces and 20+ monthly active users.** Active means used in the last 28 days, not counting sandboxes. Slack treats apps below this as unsuitable, so this is the one thing code can't fix. Recruit beta teams first.
+
+## Install and auth
+- [x] Multi-workspace OAuth v2 install (`/install` → `slack.com/oauth/v2/authorize`, which is a 302 as required).
+- [x] OAuth `state` parameter: HMAC-signed, expiring, tied to a cookie.
+- [x] Request signing verified on every event and interaction (no legacy verification tokens).
+- [x] Bot tokens stored encrypted, never logged, never sent to bridges or browsers.
+- [x] `app_uninstalled` / `tokens_revoked` delete workspace data and revoke bridges.
+- [x] TLS 1.2+ (Cloudflare default).
+- [ ] Activate **Public Distribution** in the Slack app settings.
+- [ ] Add at least one more collaborator to the Slack app.
+
+## Scopes (least privilege; Slack asks why each is needed)
+| Scope | Why |
+|---|---|
+| `app_mentions:read` | Respond when @mentioned |
+| `im:history` | Read DMs sent to Threadrunner |
+| `chat:write` | Post and update replies |
+| `reactions:write` | 👀 / ✅ / ❌ status on the user's message |
+| `channels:history` | Read earlier messages in a public-channel thread the user @mentioned Threadrunner in, for context |
+| `groups:history` | Same, for private channels Threadrunner was invited to |
+
+- [ ] Decide whether thread backstory is worth the two `*:history` scopes. Slack flags broad history scopes. Dropping them means Threadrunner only sees messages addressed to it, which makes review simpler.
+
+## Required pages
+- [x] Landing page `/`: public, explains how it works, Add to Slack, privacy link.
+- [x] Post-install success page (`/oauth/callback` → next steps).
+- [x] Privacy policy `/privacy` (**draft**): covers what's collected, how it's used, retention, deletion requests and a contact.
+- [x] Support page `/support` with a 2-business-day response commitment.
+- [ ] Set a real `SUPPORT_EMAIL` in `worker/wrangler.jsonc` and actually monitor it.
+- [ ] Have the privacy policy reviewed. Add a terms of service if you'll offer one.
+- [ ] Use a custom domain instead of `*.workers.dev` (looks better in review; optional).
+- [ ] Replace `<threadrunner repo>` on the success page with the real install path, such as a public repo or an `npx` package.
+
+## AI-specific requirements
+- [x] AI disclaimer on the landing page and in the long description.
+- [x] No Slack data used to train models (stated in the privacy policy).
+- [ ] Security & Compliance section of the submission: say which model is used (Claude via Claude Code, run by the user under their own Anthropic account), that the relay keeps no message content after delivery, and where data lives (Cloudflare; the user's own machine).
+- [ ] Confirm it works on Slack free plans (it should; nothing here needs a paid plan).
+- [x] Does real work inside Slack (not an MCP-only app).
+
+## Naming and branding
+- [x] Name "Threadrunner" avoids the Claude and Slack trademarks. The app describes itself as working with Claude Code and says it isn't affiliated with Anthropic or Slack.
+- [ ] App icon (512×512+, original art).
+- [ ] Before using "Claude Code" in marketing copy, check Anthropic's brand and trademark guidelines.
+
+## Before submitting
+- [ ] Publish the bridge so people outside your team can install it (repo or npm package).
+- [ ] Run it for a few weeks across 10+ teams; fix what they hit.
+- [ ] Re-read the live guidelines; submit from the Slack app's **Submit to Slack Marketplace** page.
+- [ ] After approval, resubmit for review before any substantial change (Slack's rule).
+
+## Known gaps in the code
+- No rate limit on `/pair/start`. Add a per-IP limit (Cloudflare rate-limiting binding) before broad launch.
+- No admin view of which users have paired in a workspace.
+- Approval prompts sent while the bridge restarts are lost. The user sees "expired" and asks again.

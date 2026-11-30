@@ -1,0 +1,22 @@
+{
+  "name": "slack-claude-bridge",
+  "version": "1.0.0",
+  "scripts": {
+    "login": "tsx src/login.ts",
+    "start": "tsx --env-file-if-exists=.env src/index.ts",
+    "pair": "tsx --env-file-if-exists=.env src/pair.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.332",
+    "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/ws": "^8.18.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "private": true
+}

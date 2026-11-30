@@ -1,0 +1,14 @@
+# Secrets and local state: never commit
+.env
+.env.*
+!.env.example
+.dev.vars*
+credentials.json
+sessions.json
+
+# Dependencies and build output
+node_modules/
+.wrangler/
+dist/
+
+.DS_Store

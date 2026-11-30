@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "threadrunner",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "durable_objects": {
+    "bindings": [
+      { "name": "RELAY", "class_name": "Relay" },
+      { "name": "TEAM", "class_name": "Team" },
+      { "name": "PAIRING", "class_name": "Pairing" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Relay", "Team", "Pairing"] }],
+  "vars": {
+    "SUPPORT_EMAIL": "support@example.com"
+  },
+  "observability": { "enabled": true }
+  // Secrets (`npx wrangler secret put <NAME>`):
+  //   SLACK_SIGNING_SECRET  Slack app → Basic Information → Signing Secret
+  //   SLACK_CLIENT_ID       Slack app → Basic Information → Client ID
+  //   SLACK_CLIENT_SECRET   Slack app → Basic Information → Client Secret
+  //   TOKEN_ENC_KEY         32 random bytes, base64url:
+  //                         node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
+}

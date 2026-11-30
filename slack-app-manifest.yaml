@@ -1,0 +1,48 @@
+# Slack → Create New App → From a manifest → paste this.
+# Relay: https://threadrunner.adrian-266.workers.dev
+display_information:
+  name: Threadrunner
+  description: Drive Claude Code on your own machine from Slack threads.
+  long_description: >-
+    Threadrunner connects Slack to Claude Code running on your own computer. DM Threadrunner or
+    @mention it in a thread, and your message goes to a Claude Code session in your repo, with
+    your settings. Progress and the final answer come back in the thread, and each thread is its
+    own resumable session. When Claude Code needs permission, for example to run a shell command,
+    you get Approve / Deny buttons; only you can answer for your machine. Each person pairs their
+    own computer, and messages are never stored after delivery. AI disclaimer: Claude Code is an
+    AI tool and its output can be wrong; review changes before relying on them. Threadrunner is
+    not affiliated with Anthropic or Slack.
+  background_color: "#2b1a3d"
+features:
+  app_home:
+    home_tab_enabled: false
+    messages_tab_enabled: true
+    messages_tab_read_only_enabled: false
+  bot_user:
+    display_name: Threadrunner
+    always_online: true
+oauth_config:
+  redirect_urls:
+    - https://threadrunner.adrian-266.workers.dev/oauth/callback
+  scopes:
+    bot:
+      - app_mentions:read   # respond when @mentioned in a channel
+      - im:history          # read DMs sent to Threadrunner
+      - chat:write          # post and update replies in the thread
+      - reactions:write     # 👀 / ✅ / ❌ status on your message
+      - channels:history    # read earlier messages of a public-channel thread you @mention it in
+      - groups:history      # same, for private channels it was invited to
+settings:
+  event_subscriptions:
+    request_url: https://threadrunner.adrian-266.workers.dev/slack/events
+    bot_events:
+      - app_mention
+      - message.im
+      - app_uninstalled
+      - tokens_revoked
+  interactivity:
+    is_enabled: true
+    request_url: https://threadrunner.adrian-266.workers.dev/slack/interactive
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false
