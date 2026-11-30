@@ -9,8 +9,11 @@ The scene borrows the *genre* (desert chase cartoons), not any character. The ma
 | File | Use |
 | --- | --- |
 | `icon-1024.png` / `icon-512.png` | **Primary app icon** (Slack app icon, social avatar). Generated with Gemini. Full-bleed, no text. |
-| `logo.png` | **Primary logo**: Dash + wordmark + tagline on a sky-and-desert badge. Generated with Gemini, cropped to the badge (1296×470). |
-| `icon.svg`, `logo.svg`, `mascot.svg` | Simplified hand-drawn vector Dash. Used inline in the Worker's web pages (no image requests) and as a fallback where vectors are needed. Same character, flatter style. |
+| `logo.png` | **Primary logo**: Dash + wordmark + tagline on a sky-and-desert badge. Generated with Gemini, cropped to the badge (1296×470, white margin). |
+| `logo-transparent.png` | Same logo with the white background removed, for placing on coloured backgrounds. |
+| `icon.svg`, `logo.svg`, `mascot.svg` | Earlier hand-drawn vector Dash, flatter style. Not used on the pages; keep as a fallback where vectors are needed. |
+
+Web copies live in `worker/public/` and are served by the Worker as static assets: `brand/logo.webp` (53 KB) with a `brand/logo.png` fallback (64 KB, 256 colours), `favicon.png` (64px) and `apple-touch-icon.png` (180px). Regenerate them from the files here if the art changes.
 
 How the Gemini art was made: Antigravity CLI (`agy -p`, Gemini image generation) with a prompt describing Dash, the palette and the guardrails below. The 1024px JPG output was converted to PNG and downsized to 512px with Pillow; the logo was cropped from its 16:9 white canvas.
 

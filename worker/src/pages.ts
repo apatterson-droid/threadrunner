@@ -3,9 +3,9 @@
  * post-install success, privacy policy, support. Copy is a first draft —
  * have it reviewed before submitting.
  *
- * Styling follows brand/BRAND.md (90s desert-chase cartoon). Everything is
- * inline (CSS + SVG) and uses system font stacks, so pages make no extra
- * requests beyond Slack's Add to Slack button image.
+ * Styling follows brand/BRAND.md (90s desert-chase cartoon). CSS is inline and
+ * fonts are system stacks; the only images are the logo and favicons (served
+ * from worker/public as static assets) and Slack's Add to Slack button.
  */
 const css = `
   :root {
@@ -27,19 +27,13 @@ const css = `
   .hero::before { content: ""; position: absolute; left: 0; top: 30%; width: max(8%, calc(50% - 400px)); height: 46px;
     background: repeating-linear-gradient(#fff 0 8px, transparent 8px 19px); opacity: .85; border-radius: 0 6px 6px 0; }
   .hero-in { position: relative; max-width: 760px; margin: 0 auto; padding: 22px 24px 0; display: flex; align-items: center; gap: 12px; }
-  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
-  .mascot { width: 150px; height: auto; flex: none; margin-bottom: -6px; }
-  .wordmark { font: 900 clamp(1.6rem, 6vw, 2.6rem)/1 var(--display); letter-spacing: .02em; color: #FFC93C; transform: skewX(-12deg); display: inline-block;
-    -webkit-text-stroke: 1.5px #1E1B4B; paint-order: stroke fill; text-shadow: 3px 3px 0 #E4007C, 5px 5px 0 #1E1B4B; }
-  .tag { margin: 6px 0 0; font: 700 .72rem/1 var(--mono); letter-spacing: .3em; color: #1E1B4B; }
+  .brand { display: block; margin: 0 auto; max-width: 560px; width: 100%; }
+  .logo { display: block; width: 100%; height: auto; filter: drop-shadow(5px 5px 0 #1E1B4B); }
   .desert { display: block; width: 100%; height: 40px; margin-top: -10px; }
 
   @media (max-width: 560px) {
     .hero-in { padding: 16px 16px 0; }
-    .mascot { width: 92px; }
-    .wordmark { font-size: 1.35rem; text-shadow: 2px 2px 0 #E4007C, 3px 3px 0 #1E1B4B; }
-    .tag { font-size: .6rem; letter-spacing: .14em; }
-    .hero::before { display: none; }
+        .hero::before { display: none; }
     main { padding: 28px 18px 56px; }
   }
   main { max-width: 760px; margin: 0 auto; padding: 36px 24px 64px; }
@@ -66,8 +60,6 @@ const css = `
   @media (prefers-color-scheme: dark) { nav::before { background: repeating-linear-gradient(90deg, var(--mustard) 0 8px, transparent 8px 16px); } }
 `;
 
-const mascot = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 70 470 330" aria-hidden="true" class="mascot"><g stroke="#1E1B4B" stroke-width="12" stroke-linecap="round" opacity="0.9"><line x1="8" y1="232" x2="86" y2="232"/><line x1="26" y1="266" x2="92" y2="266"/></g><path d="M312 206 C276 196 252 152 204 162 S 120 196 64 176 S 20 162 2 172" fill="none" stroke="#1E1B4B" stroke-width="16" stroke-linecap="round"/><path d="M312 206 C276 196 252 152 204 162 S 120 196 64 176 S 20 162 2 172" fill="none" stroke="#FF3FA4" stroke-width="8" stroke-linecap="round"/><g stroke="#1E1B4B" stroke-linejoin="round" stroke-linecap="round"><path d="M214 316 L184 362 L128 372" fill="none" stroke-width="20"/><path d="M214 316 L184 362 L128 372" fill="none" stroke="#9A8F98" stroke-width="10"/><path d="M266 320 L312 356 L370 340" fill="none" stroke-width="20"/><path d="M266 320 L312 356 L370 340" fill="none" stroke="#9A8F98" stroke-width="10"/><g transform="translate(128 372) rotate(28)"><path d="M-14 -14 L-14 10 L32 10 Q38 -6 14 -12 Z" fill="#00B3A6" stroke-width="6"/><line x1="-6" y1="2" x2="22" y2="2" stroke="#FFF6E5" stroke-width="5"/></g><g transform="translate(372 338) rotate(-14)"><path d="M-14 -14 L-14 10 L32 10 Q38 -6 14 -12 Z" fill="#00B3A6" stroke-width="6"/><line x1="-6" y1="2" x2="22" y2="2" stroke="#FFF6E5" stroke-width="5"/></g><path d="M300 222 C334 200 340 160 370 130" fill="none" stroke-width="38"/><path d="M300 222 C334 200 340 160 370 130" fill="none" stroke="#D8B27A" stroke-width="24"/><g stroke="#A9814A" stroke-width="4" fill="none"><path d="M326 196 l10 4 M340 168 l10 4 M352 146 l9 4"/></g><path d="M160 236 L112 214 L140 248 L98 252 L142 268 L110 290 L168 280 Z" fill="#6B3F1D" stroke-width="7"/><path d="M150 252 Q156 182 246 176 Q326 176 338 238 Q344 290 306 314 L298 334 L284 316 L270 336 L256 318 L242 338 L230 318 L216 334 L204 314 L190 328 L184 306 Q148 290 150 252 Z" fill="#8B5A2B" stroke-width="8"/><g stroke="#5E3818" stroke-width="5" fill="none"><path d="M190 228 l14 10 M214 206 l14 10 M200 270 l14 10 M236 290 l14 10 M262 214 l12 10 M300 280 l12 8"/></g><path d="M232 230 Q282 222 302 258 L290 254 L286 270 L272 258 L262 274 L252 256 L240 262 Z" fill="#6B3F1D" stroke-width="6"/><path d="M300 200 Q326 222 346 196" fill="none" stroke="#FF3FA4" stroke-width="10"/><path d="M358 106 L330 100 L348 116 L326 124 L350 130 L340 142 L362 134 Z" fill="#8B5A2B" stroke-width="6"/><ellipse cx="382" cy="118" rx="32" ry="26" fill="#D8B27A" stroke-width="8"/><path d="M408 110 Q438 112 444 122 Q430 134 406 130 Z" fill="#3A2E4A" stroke-width="6"/><ellipse cx="386" cy="110" rx="12" ry="14" fill="#FFF6E5" stroke-width="5"/><circle cx="391" cy="112" r="6" fill="#1E1B4B" stroke="none"/><path d="M372 92 L398 98" fill="none" stroke-width="6"/><path d="M384 132 Q396 140 408 132" fill="none" stroke-width="5"/></g></svg>`;
-
 const desert = `<svg class="desert" viewBox="0 0 1200 40" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <g fill="#E2674A"><path d="M40 40 L58 4 L150 4 L170 40 Z"/><path d="M930 40 L946 12 L1016 12 L1034 40 Z"/><path d="M1080 40 L1090 22 L1130 22 L1142 40 Z"/></g>
 <g fill="#C24E36"><path d="M150 4 L170 40 L136 40 Z"/><path d="M1016 12 L1034 40 L1004 40 Z"/></g>
@@ -77,8 +69,9 @@ function page(title: string, body: string) {
   return new Response(
     `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#2FA8E8">
+<link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>${title}</title><style>${css}</style></head><body>
-<header class="hero"><div class="hero-in"><a class="brand" href="/" aria-label="Threadrunner home">${mascot}<span><span class="wordmark">THREADRUNNER</span><p class="tag">FAST THREADS · LOCAL CODE</p></span></a></div>${desert}</header>
+<header class="hero"><div class="hero-in"><a class="brand" href="/"><picture><source srcset="/brand/logo.webp" type="image/webp"><img class="logo" src="/brand/logo.png" width="560" height="197" alt="Threadrunner: fast threads, local code"></picture></a></div>${desert}</header>
 <main>${body}
 <nav><a href="/">Home</a><a href="/privacy">Privacy</a><a href="/support">Support</a></nav></main></body></html>`,
     { headers: { "content-type": "text/html; charset=utf-8" } },
