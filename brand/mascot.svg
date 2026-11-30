@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 110 470 320" width="470" height="320" role="img" aria-labelledby="t">
+  <title id="t">Bobbin, the Threadrunner mascot: a running spool of thread, mid-leap, trailing a pink thread line</title>
+  <defs>
+    <clipPath id="body"><rect x="226" y="162" width="128" height="166"/></clipPath>
+  </defs>
+  <g stroke="#1E1B4B" stroke-width="12" stroke-linecap="round" opacity="0.9">
+    <line x1="34" y1="178" x2="150" y2="178"/>
+    <line x1="56" y1="214" x2="158" y2="214"/>
+  </g>
+  <!-- trailing thread -->
+  <path d="M232 292 C196 300 186 262 150 270 S 96 318 60 300 S 20 286 6 296" fill="none" stroke="#1E1B4B" stroke-width="16" stroke-linecap="round"/>
+  <path d="M232 292 C196 300 186 262 150 270 S 96 318 60 300 S 20 286 6 296" fill="none" stroke="#FF3FA4" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Bobbin, mid-leap -->
+  <g transform="rotate(16 290 290)" stroke="#1E1B4B" stroke-linejoin="round" stroke-linecap="round">
+    <!-- back arm, flung behind -->
+    <path d="M230 246 L190 250 L164 230" fill="none" stroke-width="11"/>
+    <circle cx="160" cy="226" r="12" fill="#FFF6E5" stroke-width="6"/>
+    <!-- legs in a full stretch -->
+    <path d="M266 354 L226 384 L176 392" fill="none" stroke-width="11"/>
+    <path d="M316 354 L360 374 L404 360" fill="none" stroke-width="11"/>
+    <!-- back shoe -->
+    <path d="M150 378 Q144 400 164 404 L190 404 Q196 390 180 384 Z" fill="#00B3A6" stroke-width="6"/>
+    <line x1="160" y1="393" x2="182" y2="393" stroke="#FFF6E5" stroke-width="5"/>
+    <!-- front shoe -->
+    <path d="M396 348 Q392 370 410 372 L446 372 Q452 358 434 350 Z" fill="#00B3A6" stroke-width="6"/>
+    <line x1="406" y1="362" x2="432" y2="362" stroke="#FFF6E5" stroke-width="5"/>
+
+    <!-- thread body -->
+    <rect x="226" y="162" width="128" height="166" fill="#E4007C" stroke-width="10"/>
+    <g clip-path="url(#body)" stroke="#FF6FB8" stroke-width="5" opacity="0.8">
+      <line x1="200" y1="180" x2="380" y2="196"/>
+      <line x1="200" y1="204" x2="380" y2="220"/>
+      <line x1="200" y1="300" x2="380" y2="316"/>
+      <line x1="200" y1="324" x2="380" y2="340"/>
+    </g>
+    <!-- flanges -->
+    <rect x="204" y="132" width="172" height="36" rx="12" fill="#FFC93C" stroke-width="10"/>
+    <rect x="204" y="322" width="172" height="36" rx="12" fill="#FFC93C" stroke-width="10"/>
+    <ellipse cx="290" cy="150" rx="22" ry="8" fill="#B7791F" stroke="none"/>
+
+    <!-- face -->
+    <ellipse cx="300" cy="234" rx="18" ry="24" fill="#FFF6E5" stroke-width="6"/>
+    <ellipse cx="338" cy="234" rx="18" ry="24" fill="#FFF6E5" stroke-width="6"/>
+    <circle cx="309" cy="238" r="8" fill="#1E1B4B" stroke="none"/>
+    <circle cx="347" cy="238" r="8" fill="#1E1B4B" stroke="none"/>
+    <path d="M282 204 L314 214 M324 214 L354 202" fill="none" stroke-width="7"/>
+    <path d="M298 276 Q324 300 350 272" fill="#FFF6E5" stroke-width="6"/>
+
+    <!-- front arm, reaching ahead -->
+    <path d="M352 262 L392 262 L414 240" fill="none" stroke-width="11"/>
+    <circle cx="418" cy="236" r="12" fill="#FFF6E5" stroke-width="6"/>
+  </g>
+</svg>

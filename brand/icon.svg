@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="t">
+  <title id="t">Threadrunner app icon: Bobbin, a running spool of thread, leaping across a cartoon desert and kicking up dust</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2FA8E8"/>
+      <stop offset="1" stop-color="#9EDDFB"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6CB74"/>
+      <stop offset="1" stop-color="#E9A94E"/>
+    </linearGradient>
+    <clipPath id="body"><rect x="226" y="162" width="128" height="166"/></clipPath>
+  </defs>
+
+  <!-- sky with cel-style wispy clouds -->
+  <rect width="512" height="512" fill="url(#sky)"/>
+  <g fill="#FFFFFF" opacity="0.55">
+    <path d="M40 92 Q130 70 230 86 Q150 96 60 104 Z"/>
+    <path d="M300 60 Q400 40 500 58 Q420 70 320 72 Z"/>
+    <path d="M330 120 Q400 108 470 118 Q410 128 340 128 Z"/>
+  </g>
+
+  <!-- red-rock mesas -->
+  <path d="M-10 384 L-10 300 L30 300 L44 262 L70 256 L78 232 L132 232 L140 258 L176 262 L190 300 L214 312 L232 384 Z" fill="#E2674A"/>
+  <path d="M132 232 L140 258 L176 262 L190 300 L214 312 L232 384 L170 384 L160 300 L140 290 Z" fill="#C24E36"/>
+  <path d="M330 384 L346 322 L372 318 L384 286 L440 286 L452 316 L486 322 L522 322 L522 384 Z" fill="#E2674A"/>
+  <path d="M440 286 L452 316 L486 322 L522 322 L522 384 L470 384 L456 330 Z" fill="#C24E36"/>
+  <g stroke="#B5432F" stroke-width="4" stroke-linecap="round" opacity="0.7">
+    <line x1="60" y1="300" x2="140" y2="300"/>
+    <line x1="380" y1="340" x2="430" y2="340"/>
+  </g>
+
+  <!-- desert floor -->
+  <rect y="380" width="512" height="132" fill="url(#ground)"/>
+  <path d="M0 440 Q256 424 512 436 L512 452 Q256 440 0 458 Z" fill="#D99543" opacity="0.6"/>
+  <g fill="#7FB04A" stroke="#4E7A2C" stroke-width="4">
+    <path d="M430 410 q10 -26 24 -6 q14 -18 22 6 q-22 10 -46 0 Z"/>
+    <path d="M30 486 q8 -20 20 -4 q12 -14 18 4 q-18 8 -38 0 Z"/>
+  </g>
+
+  <!-- shadow on the ground (Bobbin is airborne) -->
+  <ellipse cx="300" cy="462" rx="120" ry="12" fill="#8A5A22" opacity="0.35"/>
+
+  <!-- big dust cloud -->
+  <g fill="#FBEBC6">
+    <circle cx="96" cy="430" r="52"/>
+    <circle cx="160" cy="448" r="40"/>
+    <circle cx="40" cy="452" r="44"/>
+    <circle cx="70" cy="380" r="34"/>
+    <circle cx="20" cy="402" r="30"/>
+    <circle cx="200" cy="462" r="26"/>
+  </g>
+
+  <!-- speed lines -->
+  <g stroke="#FFFFFF" stroke-width="12" stroke-linecap="round">
+    <line x1="24" y1="176" x2="150" y2="176"/>
+    <line x1="50" y1="212" x2="160" y2="212"/>
+  </g>
+
+  <!-- trailing thread -->
+  <path d="M232 292 C196 300 186 262 150 270 S 96 318 60 300 S 20 286 6 296" fill="none" stroke="#1E1B4B" stroke-width="16" stroke-linecap="round"/>
+  <path d="M232 292 C196 300 186 262 150 270 S 96 318 60 300 S 20 286 6 296" fill="none" stroke="#FF3FA4" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Bobbin, mid-leap -->
+  <g transform="rotate(16 290 290)" stroke="#1E1B4B" stroke-linejoin="round" stroke-linecap="round">
+    <!-- back arm, flung behind -->
+    <path d="M230 246 L190 250 L164 230" fill="none" stroke-width="11"/>
+    <circle cx="160" cy="226" r="12" fill="#FFF6E5" stroke-width="6"/>
+    <!-- legs in a full stretch -->
+    <path d="M266 354 L226 384 L176 392" fill="none" stroke-width="11"/>
+    <path d="M316 354 L360 374 L404 360" fill="none" stroke-width="11"/>
+    <!-- back shoe -->
+    <path d="M150 378 Q144 400 164 404 L190 404 Q196 390 180 384 Z" fill="#00B3A6" stroke-width="6"/>
+    <line x1="160" y1="393" x2="182" y2="393" stroke="#FFF6E5" stroke-width="5"/>
+    <!-- front shoe -->
+    <path d="M396 348 Q392 370 410 372 L446 372 Q452 358 434 350 Z" fill="#00B3A6" stroke-width="6"/>
+    <line x1="406" y1="362" x2="432" y2="362" stroke="#FFF6E5" stroke-width="5"/>
+
+    <!-- thread body -->
+    <rect x="226" y="162" width="128" height="166" fill="#E4007C" stroke-width="10"/>
+    <g clip-path="url(#body)" stroke="#FF6FB8" stroke-width="5" opacity="0.8">
+      <line x1="200" y1="180" x2="380" y2="196"/>
+      <line x1="200" y1="204" x2="380" y2="220"/>
+      <line x1="200" y1="300" x2="380" y2="316"/>
+      <line x1="200" y1="324" x2="380" y2="340"/>
+    </g>
+    <!-- flanges -->
+    <rect x="204" y="132" width="172" height="36" rx="12" fill="#FFC93C" stroke-width="10"/>
+    <rect x="204" y="322" width="172" height="36" rx="12" fill="#FFC93C" stroke-width="10"/>
+    <ellipse cx="290" cy="150" rx="22" ry="8" fill="#B7791F" stroke="none"/>
+
+    <!-- face -->
+    <ellipse cx="300" cy="234" rx="18" ry="24" fill="#FFF6E5" stroke-width="6"/>
+    <ellipse cx="338" cy="234" rx="18" ry="24" fill="#FFF6E5" stroke-width="6"/>
+    <circle cx="309" cy="238" r="8" fill="#1E1B4B" stroke="none"/>
+    <circle cx="347" cy="238" r="8" fill="#1E1B4B" stroke="none"/>
+    <path d="M282 204 L314 214 M324 214 L354 202" fill="none" stroke-width="7"/>
+    <path d="M298 276 Q324 300 350 272" fill="#FFF6E5" stroke-width="6"/>
+
+    <!-- front arm, reaching ahead -->
+    <path d="M352 262 L392 262 L414 240" fill="none" stroke-width="11"/>
+    <circle cx="418" cy="236" r="12" fill="#FFF6E5" stroke-width="6"/>
+  </g>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-labelledby="t">
+  <title id="t">Threadrunner logo: Bobbin the running spool beside the Threadrunner wordmark</title>
+  <defs>
+    <clipPath id="body"><rect x="226" y="162" width="128" height="166"/></clipPath>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2FA8E8"/>
+      <stop offset="1" stop-color="#9EDDFB"/>
+    </linearGradient>
+    <linearGradient id="word" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE066"/>
+      <stop offset="1" stop-color="#FF6B2C"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="1188" height="348" rx="28" fill="url(#bg)" stroke="#1E1B4B" stroke-width="6" stroke-dasharray="18 10"/>
+  <path d="M9 300 L1191 300 L1191 326 Q1191 351 1166 351 L34 351 Q9 351 9 326 Z" fill="#F6CB74"/>
+  <path d="M200 300 L214 268 L270 268 L282 300 Z" fill="#E2674A"/>
+  <path d="M1040 300 L1052 262 L1110 262 L1124 300 Z" fill="#E2674A"/>
+  <!-- speed lines behind wordmark -->
+  <g stroke="#FFFFFF" stroke-width="8" stroke-linecap="round">
+    <line x1="1000" y1="244" x2="1160" y2="244"/>
+    
+  </g>
+  <g transform="translate(4 -50) scale(0.8)">
+    <!-- trailing thread -->
+    <path d="M232 292 C196 300 186 262 150 270 S 96 318 60 300 S 20 286 6 296" fill="none" stroke="#1E1B4B" stroke-width="16" stroke-linecap="round"/>
+    <path d="M232 292 C196 300 186 262 150 270 S 96 318 60 300 S 20 286 6 296" fill="none" stroke="#FF3FA4" stroke-width="8" stroke-linecap="round"/>
+  
+    <!-- Bobbin, mid-leap -->
+    <g transform="rotate(16 290 290)" stroke="#1E1B4B" stroke-linejoin="round" stroke-linecap="round">
+      <!-- back arm, flung behind -->
+      <path d="M230 246 L190 250 L164 230" fill="none" stroke-width="11"/>
+      <circle cx="160" cy="226" r="12" fill="#FFF6E5" stroke-width="6"/>
+      <!-- legs in a full stretch -->
+      <path d="M266 354 L226 384 L176 392" fill="none" stroke-width="11"/>
+      <path d="M316 354 L360 374 L404 360" fill="none" stroke-width="11"/>
+      <!-- back shoe -->
+      <path d="M150 378 Q144 400 164 404 L190 404 Q196 390 180 384 Z" fill="#00B3A6" stroke-width="6"/>
+      <line x1="160" y1="393" x2="182" y2="393" stroke="#FFF6E5" stroke-width="5"/>
+      <!-- front shoe -->
+      <path d="M396 348 Q392 370 410 372 L446 372 Q452 358 434 350 Z" fill="#00B3A6" stroke-width="6"/>
+      <line x1="406" y1="362" x2="432" y2="362" stroke="#FFF6E5" stroke-width="5"/>
+  
+      <!-- thread body -->
+      <rect x="226" y="162" width="128" height="166" fill="#E4007C" stroke-width="10"/>
+      <g clip-path="url(#body)" stroke="#FF6FB8" stroke-width="5" opacity="0.8">
+        <line x1="200" y1="180" x2="380" y2="196"/>
+        <line x1="200" y1="204" x2="380" y2="220"/>
+        <line x1="200" y1="300" x2="380" y2="316"/>
+        <line x1="200" y1="324" x2="380" y2="340"/>
+      </g>
+      <!-- flanges -->
+      <rect x="204" y="132" width="172" height="36" rx="12" fill="#FFC93C" stroke-width="10"/>
+      <rect x="204" y="322" width="172" height="36" rx="12" fill="#FFC93C" stroke-width="10"/>
+      <ellipse cx="290" cy="150" rx="22" ry="8" fill="#B7791F" stroke="none"/>
+  
+      <!-- face -->
+      <ellipse cx="300" cy="234" rx="18" ry="24" fill="#FFF6E5" stroke-width="6"/>
+      <ellipse cx="338" cy="234" rx="18" ry="24" fill="#FFF6E5" stroke-width="6"/>
+      <circle cx="309" cy="238" r="8" fill="#1E1B4B" stroke="none"/>
+      <circle cx="347" cy="238" r="8" fill="#1E1B4B" stroke="none"/>
+      <path d="M282 204 L314 214 M324 214 L354 202" fill="none" stroke-width="7"/>
+      <path d="M298 276 Q324 300 350 272" fill="#FFF6E5" stroke-width="6"/>
+  
+      <!-- front arm, reaching ahead -->
+      <path d="M352 262 L392 262 L414 240" fill="none" stroke-width="11"/>
+      <circle cx="418" cy="236" r="12" fill="#FFF6E5" stroke-width="6"/>
+    </g>
+  </g>
+  <g transform="translate(372 196) skewX(-12)" font-family="Bungee, 'Arial Black', 'Helvetica Neue', Impact, sans-serif" font-weight="900" font-size="84">
+    <text x="8" y="8" fill="#E4007C" textLength="760" lengthAdjust="spacingAndGlyphs">THREADRUNNER</text>
+    <text x="0" y="0" fill="url(#word)" stroke="#1E1B4B" stroke-width="7" paint-order="stroke" textLength="760" lengthAdjust="spacingAndGlyphs">THREADRUNNER</text>
+  </g>
+  <!-- thread underline -->
+  <path d="M376 234 C500 218 590 250 710 232 S 920 220 1150 236" fill="none" stroke="#FF3FA4" stroke-width="7" stroke-linecap="round"/>
+  <text x="380" y="286" font-family="'Space Mono', 'Courier New', monospace" font-weight="700" font-size="26" letter-spacing="6" fill="#1E1B4B">FAST THREADS · LOCAL CODE</text>
+</svg>
