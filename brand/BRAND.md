@@ -8,11 +8,15 @@ The scene borrows the *genre* (desert chase cartoons), not any character. The ma
 
 | File | Use |
 | --- | --- |
-| `icon.svg` / `icon-512.png` | Square app icon (Slack app icon, favicon, social avatar). Full-bleed background, no text, safe for rounded-corner crops. |
-| `logo.svg` | Full logo: mascot + wordmark + tagline on a sky-and-desert "sticker" badge with a dashed ink border. 1200×360. |
-| `mascot.svg` | Dash alone, transparent background, for light surfaces. |
+| `icon-1024.png` / `icon-512.png` | **Primary app icon** (Slack app icon, social avatar). Generated with Gemini. Full-bleed, no text. |
+| `logo.png` | **Primary logo**: Dash + wordmark + tagline on a sky-and-desert badge. Generated with Gemini, cropped to the badge (1296×470). |
+| `icon.svg`, `logo.svg`, `mascot.svg` | Simplified hand-drawn vector Dash. Used inline in the Worker's web pages (no image requests) and as a fallback where vectors are needed. Same character, flatter style. |
 
-The PNG was exported from `icon.svg` with headless Google Chrome (`--headless=new --screenshot`, 512×512 window, scale factor 1). To re-export larger (Slack accepts 512–2000 px), change the window size and the `<img>` size together.
+How the Gemini art was made: Antigravity CLI (`agy -p`, Gemini image generation) with a prompt describing Dash, the palette and the guardrails below. The 1024px JPG output was converted to PNG and downsized to 512px with Pillow; the logo was cropped from its 16:9 white canvas.
+
+Before the Marketplace submission, check:
+- **Sneaker stripes.** The generated sneakers have a curved white side stripe that resembles a well-known shoe brand's side-stripe mark. Consider regenerating or retouching to a plain straight stripe.
+- **Ownership.** Purely AI-generated images may not get copyright protection (e.g. in the US), so others could reuse them. Fine for an app icon, but if you want an enforceable mark, have an illustrator redraw it.
 
 ## Name treatment
 
@@ -52,7 +56,7 @@ The Worker's pages use the fallback stacks only, so they make no third-party fon
 
 ## Mascot: Dash the emu
 
-Dash is a cartoon emu: a round, shaggy chocolate-brown feather body (`#8B5A2B`, shade `#6B3F1D`) with a zig-zag fringe, a spiky tail tuft, a tiny drooping wing, a long tan neck (`#D8B27A`), a small head with a few scruffy feathers swept *back*, a short dark slate beak (`#3A2E4A`), one big determined eye and a grin. Grey legs, teal sneakers with a white stripe. A pink thread is looped round the neck like a scarf and streams out behind (the "thread" being run). Always mid-sprint, legs in a full stretch, with speed lines and a dust cloud. Backdrop: blue cartoon sky, wispy cel clouds, red-rock mesas, sandy floor.
+Dash is a cartoon emu (see `icon-1024.png` for the reference look): a round, shaggy chocolate-brown feather body (`#8B5A2B`, shade `#6B3F1D`) with a zig-zag fringe, a spiky tail tuft, a tiny drooping wing, a long tan neck (`#D8B27A`), a small head with a few scruffy feathers swept *back*, a short dark slate beak (`#3A2E4A`), one big determined eye and a grin. Grey legs, teal sneakers with a white stripe. A hot-pink thread/scarf is looped round the neck and streams out behind (the "thread" being run). Always mid-sprint, legs in a full stretch, with speed lines and a dust cloud. Backdrop: blue cartoon sky, wispy cel clouds, red-rock mesas, sandy floor.
 
 What keeps Dash an emu and clearly ours: shaggy brown body, no crest, dark beak, sneakers and thread scarf. Keep all of those.
 
