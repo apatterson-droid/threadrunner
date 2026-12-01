@@ -21,7 +21,8 @@ Slack ──webhooks─▶ Worker (OAuth install, signature checks)
 ## Use it (after Threadrunner is installed in your workspace)
 
 ```bash
-cd bridge
+git clone https://github.com/apatterson-droid/threadrunner.git
+cd threadrunner/bridge
 npm install
 npm run login       # one time: sign in the Claude Code bundled with the bridge
 npm run pair        # prints a code: DM Threadrunner "connect ABCD-1234"
@@ -68,3 +69,7 @@ Bridges default to `RELAY_URL=https://threadrunner.adrian-266.workers.dev`. Set 
 ## Local development
 
 `worker/.dev.vars` has dev secrets and points `SLACK_API_BASE` at a local mock. Run `npm run dev` in `worker/`, and set `RELAY_URL=http://127.0.0.1:8787` for the bridge.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

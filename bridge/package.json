@@ -1,6 +1,7 @@
 {
-  "name": "slack-claude-bridge",
+  "name": "threadrunner-bridge",
   "version": "1.0.0",
+  "license": "MIT",
   "scripts": {
     "login": "tsx src/login.ts",
     "start": "tsx --env-file-if-exists=.env src/index.ts",

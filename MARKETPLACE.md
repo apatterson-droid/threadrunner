@@ -35,7 +35,7 @@ Checked against Slack's "Submission guidelines and requirements" (docs.slack.dev
 - [ ] Set a real `SUPPORT_EMAIL` in `worker/wrangler.jsonc` and actually monitor it.
 - [ ] Have the privacy policy reviewed. Add a terms of service if you'll offer one.
 - [ ] Use a custom domain instead of `*.workers.dev` (looks better in review; optional).
-- [ ] Replace `<threadrunner repo>` on the success page with the real install path, such as a public repo or an `npx` package.
+- [x] Success page points at the public repo: `git clone https://github.com/apatterson-droid/threadrunner.git`.
 
 ## AI-specific requirements
 - [x] AI disclaimer on the landing page and in the long description.
@@ -46,11 +46,11 @@ Checked against Slack's "Submission guidelines and requirements" (docs.slack.dev
 
 ## Naming and branding
 - [x] Name "Threadrunner" avoids the Claude and Slack trademarks. The app describes itself as working with Claude Code and says it isn't affiliated with Anthropic or Slack.
-- [ ] App icon (512×512+, original art).
+- [x] App icon (512×512+, original art): `brand/icon-512.png` / `brand/icon-1024.png`. Upload it in the Slack app's Basic Information page.
 - [ ] Before using "Claude Code" in marketing copy, check Anthropic's brand and trademark guidelines.
 
 ## Before submitting
-- [ ] Publish the bridge so people outside your team can install it (repo or npm package).
+- [x] Bridge published: public repo https://github.com/apatterson-droid/threadrunner (MIT).
 - [ ] Run it for a few weeks across 10+ teams; fix what they hit.
 - [ ] Re-read the live guidelines; submit from the Slack app's **Submit to Slack Marketplace** page.
 - [ ] After approval, resubmit for review before any substantial change (Slack's rule).

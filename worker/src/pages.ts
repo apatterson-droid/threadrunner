@@ -106,8 +106,10 @@ export function installed(teamName: string) {
     "Threadrunner installed",
     `<h1>Threadrunner is in ${escapeHtml(teamName)} 🎉</h1>
 <p>Now connect your computer:</p>
-<pre>git clone &lt;threadrunner repo&gt; && cd threadrunner/bridge
+<pre>git clone https://github.com/apatterson-droid/threadrunner.git
+cd threadrunner/bridge
 npm install
+npm run login   # one time: sign in to Claude Code
 npm run pair</pre>
 <p>The pair command shows a code. DM Threadrunner in Slack: <code>connect ABCD-1234</code>. Then run <code>npm start</code> and message Threadrunner.</p>`,
   );
