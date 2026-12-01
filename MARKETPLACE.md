@@ -46,7 +46,7 @@ Checked against Slack's "Submission guidelines and requirements" (docs.slack.dev
 
 ## Naming and branding
 - [x] Name "Threadrunner" avoids the Claude and Slack trademarks. The app describes itself as working with Claude Code and says it isn't affiliated with Anthropic or Slack.
-- [x] App icon (512×512+, original art): `brand/icon-512.png` / `brand/icon-1024.png`. Upload it in the Slack app's Basic Information page.
+- [x] App icon (512×512+, original art): `brand/icon-1024.png`, uploaded to the Slack app (2026-11-30).
 - [ ] Before using "Claude Code" in marketing copy, check Anthropic's brand and trademark guidelines.
 
 ## Before submitting
