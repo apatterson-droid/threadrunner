@@ -18,7 +18,7 @@ Web copies live in `worker/public/` and are served by the Worker as static asset
 How the Gemini art was made: Antigravity CLI (`agy -p`, Gemini image generation) with a prompt describing Dash, the palette and the guardrails below. The 1024px JPG output was converted to PNG and downsized to 512px with Pillow; the logo was cropped from its 16:9 white canvas.
 
 Before the Marketplace submission, check:
-- **Sneaker stripes.** The generated sneakers have a curved white side stripe that resembles a well-known shoe brand's side-stripe mark. Consider regenerating or retouching to a plain straight stripe.
+- **Sneakers.** The first generation had a curved white side stripe resembling a shoe brand's mark; the art was re-edited with Gemini to futuristic shoes (angular panels, glowing edges, no stripes or logos). Keep it that way in any future edits.
 - **Ownership.** Purely AI-generated images may not get copyright protection (e.g. in the US), so others could reuse them. Fine for an app icon, but if you want an enforceable mark, have an illustrator redraw it.
 
 ## Name treatment
@@ -59,9 +59,9 @@ The Worker's pages use the fallback stacks only, so they make no third-party fon
 
 ## Mascot: Dash the emu
 
-Dash is a cartoon emu (see `icon-1024.png` for the reference look): a round, shaggy chocolate-brown feather body (`#8B5A2B`, shade `#6B3F1D`) with a zig-zag fringe, a spiky tail tuft, a tiny drooping wing, a long tan neck (`#D8B27A`), a small head with a few scruffy feathers swept *back*, a short dark slate beak (`#3A2E4A`), one big determined eye and a grin. Grey legs, teal sneakers with a white stripe. A hot-pink thread/scarf is looped round the neck and streams out behind (the "thread" being run). Always mid-sprint, legs in a full stretch, with speed lines and a dust cloud. Backdrop: blue cartoon sky, wispy cel clouds, red-rock mesas, sandy floor.
+Dash is a cartoon emu (see `icon-1024.png` for the reference look): a round, shaggy chocolate-brown feather body (`#8B5A2B`, shade `#6B3F1D`) with a zig-zag fringe, a spiky tail tuft, a tiny drooping wing, a long tan neck (`#D8B27A`), a small head with a few scruffy feathers swept *back*, a short dark slate beak (`#3A2E4A`), one big determined eye and a grin. Grey legs in futuristic teal sneakers: chunky sculpted soles, angular panel seams, thin glowing cyan light strips along the sole and a glowing hot-magenta heel. Never a side stripe, swoosh, three stripes or any logo. A hot-pink thread/scarf is looped round the neck and streams out behind (the "thread" being run). Always mid-sprint, legs in a full stretch, with speed lines and a dust cloud. Backdrop: blue cartoon sky, wispy cel clouds, red-rock mesas, sandy floor.
 
-What keeps Dash an emu and clearly ours: shaggy brown body, no crest, dark beak, sneakers and thread scarf. Keep all of those.
+What keeps Dash an emu and clearly ours: shaggy brown body, no crest, dark beak, futuristic sneakers and thread scarf. Keep all of those.
 
 ## Voice
 
