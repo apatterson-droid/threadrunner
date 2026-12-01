@@ -6,10 +6,13 @@
  *   /slack/interactive          Approve/Deny button clicks
  *   /pair/start, /pair/poll     Device-code pairing for a user's bridge
  *   /bridge                     The bridge's WebSocket (Bearer token from pairing)
- *   /, /privacy, /support       Public pages
+ *   /mcp                        ChatGPT connector (MCP, OAuth via /authorize; see mcp.ts)
+ *   /, /chatgpt, /privacy, /support  Public pages
  */
+import { OAuthProvider } from "@cloudflare/workers-oauth-provider";
 import { b64url, fromB64url, hmacHex, randomToken, safeEqual, sha256 } from "./crypto";
-import { errorPage, installed, landing, privacy, support } from "./pages";
+import { chatgpt, errorPage, installed, landing, privacy, support } from "./pages";
+import { mcpApi, pollLink, revokeLinks, startLink } from "./mcp";
 import {
   BOT_SCOPES,
   oauthAccess,
@@ -36,12 +39,16 @@ export interface Env {
   SLACK_CLIENT_SECRET: string;
   TOKEN_ENC_KEY: string;
   SUPPORT_EMAIL: string;
+  OAUTH_KV: KVNamespace; // ChatGPT connector clients, grants and tokens
   SLACK_API_BASE?: string; // tests point this at a mock
 }
 
-const CONNECT_RE = /^connect\s+([A-Za-z0-9]{4}-?[A-Za-z0-9]{4})$/i;
+const PUBLIC_ORIGIN = "https://threadrunner.sparehr.com";
 
-export default {
+const CONNECT_RE = /^connect\s+([A-Za-z0-9]{4}-?[A-Za-z0-9]{4})$/i;
+const DISCONNECT_GPT_RE = /^disconnect\s+chatgpt$/i;
+
+const app = {
   async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(req.url);
     const route = `${req.method} ${url.pathname}`;
@@ -49,6 +56,12 @@ export default {
     switch (route) {
       case "GET /":
         return landing();
+      case "GET /chatgpt":
+        return chatgpt();
+      case "GET /authorize":
+        return startLink(req, env);
+      case "POST /authorize/poll":
+        return pollLink(req, env);
       case "GET /privacy":
         return privacy(env.SUPPORT_EMAIL);
       case "GET /support":
@@ -76,6 +89,20 @@ export default {
     return new Response("not found", { status: 404 });
   },
 } satisfies ExportedHandler<Env>;
+
+// OAuth for the ChatGPT connector wraps everything: it serves /oauth/token,
+// /oauth/register and the .well-known metadata, checks tokens on /mcp, and
+// passes every other request to `app` unchanged.
+export default new OAuthProvider<Env>({
+  apiRoute: "/mcp",
+  apiHandler: mcpApi,
+  defaultHandler: app,
+  authorizeEndpoint: "/authorize",
+  tokenEndpoint: "/oauth/token",
+  clientRegistrationEndpoint: "/oauth/register",
+  resourceMetadata: { resource: `${PUBLIC_ORIGIN}/mcp`, authorization_servers: [PUBLIC_ORIGIN], resource_name: "Threadrunner" },
+  refreshTokenIdleTTL: 30 * 24 * 60 * 60,
+});
 
 // ---------- stubs ----------
 
@@ -169,6 +196,15 @@ async function handleEvents(req: Request, env: Env, ctx: ExecutionContext): Prom
   const evt = toMessageEvent(body, info.botUserId);
   if (!evt) return new Response("ok");
 
+  if (DISCONNECT_GPT_RE.test(evt.text) && evt.channelType === "im") {
+    ctx.waitUntil(
+      revokeLinks(env, teamId, evt.user).then((n) =>
+        reply(env, evt, n ? "Disconnected ChatGPT. It can no longer send tasks to your computer." : "ChatGPT wasn't connected."),
+      ),
+    );
+    return new Response("ok");
+  }
+
   const connect = CONNECT_RE.exec(evt.text);
   if (connect) {
     ctx.waitUntil(claimPairing(env, evt, connect[1]));
@@ -187,6 +223,8 @@ async function handleEvents(req: Request, env: Env, ctx: ExecutionContext): Prom
 }
 
 async function claimPairing(env: Env, evt: MessageEvent, code: string) {
+  const what = await pairing(env).peek(code);
+  if (what?.purpose === "gpt") return claimGptLink(env, evt, code, what.clientName ?? "ChatGPT");
   const secret = randomToken();
   const token = `tr.${b64url(new TextEncoder().encode(`${evt.teamId}:${evt.user}`))}.${secret}`;
   const ok = await pairing(env).claim(code, evt.teamId, evt.user, token);
@@ -200,6 +238,27 @@ async function claimPairing(env: Env, evt: MessageEvent, code: string) {
     ok
       ? "✅ Paired. Your bridge will pick up its credential in a moment. Then message me here or @mention me in a thread."
       : "That code didn't match or has expired. Run `npm run pair` again for a fresh one.",
+  );
+}
+
+/** "connect <code>" from the ChatGPT link page: ties the connector to this Slack user. */
+async function claimGptLink(env: Env, evt: MessageEvent, code: string, clientName: string) {
+  if (evt.channelType !== "im") {
+    await reply(env, evt, "To link ChatGPT, send that code to me in a direct message, not in a channel.");
+    return;
+  }
+  if (!(await relayFor(env, evt.teamId, evt.user).isPaired())) {
+    await reply(env, evt, "Pair your computer first: in the bridge folder run `npm run pair` and DM me that code. Then link ChatGPT again.");
+    return;
+  }
+  const ok = await pairing(env).claim(code, evt.teamId, evt.user, "", evt.channel);
+  await reply(
+    env,
+    evt,
+    ok
+      ? `✅ Linked ${clientName}. Tasks it sends will appear here as threads, and approvals come here too. ` +
+          "If you didn't start this, reply `disconnect chatgpt`."
+      : "That code didn't match or has expired. Start the ChatGPT connection again for a fresh one.",
   );
 }
 
@@ -217,6 +276,7 @@ async function reply(env: Env, evt: MessageEvent, text: string) {
 async function uninstall(env: Env, teamId: string) {
   const members = await team(env, teamId).uninstall();
   await Promise.all(members.map((u) => relayFor(env, teamId, u).revoke()));
+  await Promise.all(members.map((u) => revokeLinks(env, teamId, u).catch((err) => console.error("revoke ChatGPT failed", err))));
 }
 
 // ---------- button clicks ----------

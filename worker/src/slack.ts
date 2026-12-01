@@ -85,6 +85,7 @@ export interface MessageEvent {
   text: string; // bot mention already stripped
   ts: string;
   threadTs: string;
+  taskId?: string; // set when the message came from ChatGPT; the bridge reports the result back
 }
 
 export interface ActionEvent {

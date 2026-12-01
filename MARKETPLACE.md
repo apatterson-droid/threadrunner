@@ -34,7 +34,7 @@ Checked against Slack's "Submission guidelines and requirements" (docs.slack.dev
 - [x] Support page `/support` with a 2-business-day response commitment.
 - [x] `SUPPORT_EMAIL` set to help@sparehr.com (2026-11-30). Make sure someone monitors it.
 - [ ] Have the privacy policy reviewed. Add a terms of service if you'll offer one.
-- [ ] Use a custom domain instead of `*.workers.dev` (looks better in review; optional).
+- [x] Custom domain: https://threadrunner.sparehr.com (2026-11-30). Slack app URLs point there; the workers.dev URL still works for older bridges.
 - [x] Success page points at the public repo: `git clone https://github.com/apatterson-droid/threadrunner.git`.
 
 ## AI-specific requirements
@@ -56,6 +56,7 @@ Checked against Slack's "Submission guidelines and requirements" (docs.slack.dev
 - [ ] After approval, resubmit for review before any substantial change (Slack's rule).
 
 ## Known gaps in the code
+- The ChatGPT connector's `/authorize` page starts a pairing code on every visit, with no rate limit (same as `/pair/start`).
 - No rate limit on `/pair/start`. Add a per-IP limit (Cloudflare rate-limiting binding) before broad launch.
 - No admin view of which users have paired in a workspace.
 - Approval prompts sent while the bridge restarts are lost. The user sees "expired" and asks again.

@@ -73,7 +73,7 @@ function page(title: string, body: string) {
 <title>${title}</title><style>${css}</style></head><body>
 <header class="hero"><div class="hero-in"><a class="brand" href="/"><picture><source srcset="/brand/logo.webp" type="image/webp"><img class="logo" src="/brand/logo.png" width="560" height="197" alt="Threadrunner: fast threads, local code"></picture></a></div>${desert}</header>
 <main>${body}
-<nav><a href="/">Home</a><a href="/privacy">Privacy</a><a href="/support">Support</a></nav></main></body></html>`,
+<nav><a href="/">Home</a><a href="/chatgpt">ChatGPT</a><a href="/privacy">Privacy</a><a href="/support">Support</a></nav></main></body></html>`,
     { headers: { "content-type": "text/html; charset=utf-8" } },
   );
 }
@@ -119,7 +119,7 @@ export function privacy(supportEmail: string) {
   return page(
     "Threadrunner privacy policy",
     `<h1>Privacy policy</h1>
-<p class="muted">Draft. Last updated 2026-11-29.</p>
+<p class="muted">Draft. Last updated 2026-11-30.</p>
 <h2>What Threadrunner receives</h2>
 <p>When you DM Threadrunner or @mention it, Slack sends us that message: its text, your Slack user ID, the workspace, channel and thread IDs, and timestamps. When you click an Approve/Deny button, Slack sends us which button you clicked. When your paired bridge asks for earlier messages in a thread you mentioned Threadrunner in, we fetch them from Slack and pass them straight to your bridge.</p>
 <h2>What we store and for how long</h2>
@@ -127,12 +127,13 @@ export function privacy(supportEmail: string) {
   <li><strong>Workspace install:</strong> the workspace ID and name, the Threadrunner bot user ID, and the bot token, encrypted at rest. Deleted when the app is uninstalled.</li>
   <li><strong>Pairing:</strong> your Slack user ID, a hash of your bridge credential, and the IDs of channels where you've messaged Threadrunner. Deleted when you re-pair or the app is uninstalled.</li>
   <li><strong>Message queue:</strong> messages wait only until your bridge acknowledges them, normally within seconds, or until it next connects. Message IDs are kept for one hour to drop duplicate deliveries.</li>
+  <li><strong>ChatGPT connector (only if you link it):</strong> the link itself (which Slack user it acts for, and its access tokens) until you disconnect it or the app is uninstalled. Each task's final answer is kept for 7 days so ChatGPT can fetch it; the prompt is posted in your DM with Threadrunner in Slack.</li>
 </ul>
-<p>We do not store message content after delivery. We do not sell data or use Slack data to train AI models.</p>
+<p>Apart from ChatGPT task results, we do not store message content after delivery. We do not sell data or use Slack data to train AI models.</p>
 <h2>Where your data goes</h2>
-<p>Messages are delivered to the bridge you run on your own computer. There, Claude Code processes them under your own Anthropic account and terms. Threadrunner's servers do not send your messages to any AI provider. The service runs on Cloudflare Workers.</p>
+<p>Messages are delivered to the bridge you run on your own computer. There, Claude Code processes them under your own Anthropic account and terms. Threadrunner's servers do not send your Slack messages to any AI provider. If you link ChatGPT, the answers to tasks it sends are returned to ChatGPT, where OpenAI's terms apply. The service runs on Cloudflare Workers.</p>
 <h2>Your choices</h2>
-<p>Uninstall Threadrunner from your workspace to delete the workspace's data. To ask for access to or deletion of your data, contact <a href="mailto:${supportEmail}">${supportEmail}</a>.</p>`,
+<p>DM Threadrunner <code>disconnect chatgpt</code> to unlink ChatGPT. Uninstall Threadrunner from your workspace to delete the workspace's data. To ask for access to or deletion of your data, contact <a href="mailto:${supportEmail}">${supportEmail}</a>.</p>`,
   );
 }
 
@@ -148,6 +149,65 @@ export function support(supportEmail: string) {
   <li><strong>Buttons expired:</strong> the bridge restarted while it was waiting. Ask again in the thread.</li>
 </ul>`,
   );
+}
+
+export function chatgpt() {
+  return page(
+    "Threadrunner for ChatGPT",
+    `<h1>Use Threadrunner from ChatGPT</h1>
+<p>Send tasks from ChatGPT to Claude Code on your own computer. ChatGPT gets the answer back; you see each task, and approve anything risky, in your Slack DM with Threadrunner.</p>
+<h2>Before you start</h2>
+<ol>
+  <li>Threadrunner is installed in your Slack workspace and your computer is paired (<code>npm run pair</code>), with the bridge running (<code>npm start</code>).</li>
+  <li>Your ChatGPT plan lets you add custom connectors (developer mode).</li>
+</ol>
+<h2>Connect</h2>
+<ol>
+  <li>In ChatGPT, open <strong>Settings → Apps &amp; Connectors</strong> and create a connector.</li>
+  <li>Server URL: <code>https://threadrunner.sparehr.com/mcp</code>. Authentication: <strong>OAuth</strong>.</li>
+  <li>ChatGPT opens a Threadrunner page with a code. DM it to Threadrunner in Slack: <code>connect ABCD-1234</code>.</li>
+  <li>The page finishes on its own and sends you back to ChatGPT.</li>
+</ol>
+<h2>What ChatGPT can do</h2>
+<ul>
+  <li><strong>run_task</strong>: send Claude Code a task. Long tasks keep running; ChatGPT checks back with <strong>get_task</strong>.</li>
+  <li><strong>status</strong>: see whether your computer is online.</li>
+</ul>
+<p>Claude Code works in your bridge's project folder with your bridge's permission settings. Anything that needs approval shows up as buttons in your Slack DM, never in ChatGPT.</p>
+<p>To unlink, DM Threadrunner <code>disconnect chatgpt</code>.</p>
+<p class="muted">Threadrunner is not affiliated with OpenAI, Anthropic or Slack.</p>`,
+  );
+}
+
+/** /authorize: shows the code to DM, then polls until the user has sent it. */
+export function linkPage(o: { deviceCode: string; userCode: string; expiresIn: number; clientName: string }) {
+  const res = page(
+    "Link Threadrunner",
+    `<h1>Link ${escapeHtml(o.clientName)}</h1>
+<p>To prove it's you, send this to Threadrunner in a Slack <strong>direct message</strong>:</p>
+<pre id="cmd">connect ${escapeHtml(o.userCode)}</pre>
+<p id="state" class="muted" role="status">Waiting for your message… This code works for ${Math.round(o.expiresIn / 60)} minutes.</p>
+<p class="muted">Only continue if you started this from ChatGPT. Linking lets ${escapeHtml(o.clientName)} send tasks to Claude Code on your computer.</p>
+<script>
+const dc = ${JSON.stringify(o.deviceCode)};
+const state = document.getElementById("state");
+async function poll() {
+  try {
+    const r = await fetch("/authorize/poll", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ deviceCode: dc }) });
+    const j = await r.json();
+    if (j.status === "ok") { state.textContent = "Linked. Returning you to ChatGPT…"; location.href = j.redirectTo; return; }
+    if (j.status === "expired") { state.textContent = "This code expired. Start the connection again from ChatGPT."; return; }
+  } catch {}
+  setTimeout(poll, 2000);
+}
+setTimeout(poll, 2000);
+</script>`,
+  );
+  // The device code in this page is the only proof needed to finish the link: never cache or frame it.
+  res.headers.set("cache-control", "no-store");
+  res.headers.set("x-frame-options", "DENY");
+  res.headers.set("referrer-policy", "no-referrer");
+  return res;
 }
 
 export function escapeHtml(s: string) {

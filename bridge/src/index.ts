@@ -43,6 +43,7 @@ interface MessageEvent {
   text: string;
   ts: string;
   threadTs: string;
+  taskId?: string; // sent from ChatGPT: report the final answer back to the relay
 }
 
 type RelayEvent = MessageEvent | ActionEvent;
@@ -59,13 +60,13 @@ async function handle(e: MessageEvent) {
   const text = e.text.trim(); // relay already stripped the @mention
   const cmd = text.toLowerCase();
 
-  if (cmd === "stop") {
+  if (cmd === "stop" && !e.taskId) {
     const ctl = running.get(key);
     if (ctl) ctl.abort();
     await slack.react(e.channel, e.ts, ctl ? "octagonal_sign" : "shrug");
     return;
   }
-  if (cmd === "reset" || cmd === "new") {
+  if ((cmd === "reset" || cmd === "new") && !e.taskId) {
     delete sessions[key];
     saveSessions();
     await slack.react(e.channel, e.ts, "broom");
@@ -160,6 +161,10 @@ async function runClaude(e: MessageEvent, key: string, text: string) {
 
   await slack.react(e.channel, e.ts, "eyes", false);
   await slack.react(e.channel, e.ts, ok ? "white_check_mark" : "x");
+
+  if (e.taskId) {
+    await relay.send({ type: "task_result", taskId: e.taskId, ok, text: finalText }).catch((err) => console.error("task_result failed", err));
+  }
 }
 
 /** Turn SDK messages into short progress lines in the placeholder message. */

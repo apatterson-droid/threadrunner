@@ -6,7 +6,8 @@ Drive Claude Code on your own machine from Slack. Each Slack thread is its own r
 Slack ──webhooks─▶ Worker (OAuth install, signature checks)
                      ├─ Team DO      one per workspace: encrypted bot token
                      ├─ Relay DO     one per paired user: event queue + WebSocket + Slack proxy
-                     └─ Pairing DO   device-code pairing
+                     ├─ Pairing DO   device-code pairing (bridges and ChatGPT links)
+                     └─ /mcp         ChatGPT connector (OAuth, grants in KV)
                            │  WebSocket, outbound from your machine (no open ports)
                            ▼
                      bridge/ on your machine → Claude Agent SDK, one session per thread
@@ -31,6 +32,16 @@ npm start
 
 Claude Code auth: the bridge runs the Claude Code bundled with the Agent SDK, so a standalone `claude` CLI isn't needed. The desktop app's sign-in isn't shared with it. If replies say "Not logged in · Please run /login", run `npm run login` (or set `ANTHROPIC_API_KEY` in `bridge/.env`). Optional settings are in `bridge/.env.example`, including `DEFAULT_CWD`, `CHANNEL_CWDS`, `PERMISSION_MODE`, `ALLOWED_TOOLS`, `CLAUDE_MODEL` and `APPROVAL_TIMEOUT_MINUTES`. `bypassPermissions` is refused on purpose.
 
+## Use it from ChatGPT
+
+Threadrunner is also a ChatGPT connector (an MCP server). ChatGPT sends a task, Claude Code runs it on your computer, and ChatGPT gets the answer back. Each task shows up as a thread in your Slack DM with Threadrunner, and any approvals happen there.
+
+1. Pair your computer first (above) and keep `npm start` running.
+2. In ChatGPT: **Settings → Apps & Connectors → Create**. Server URL `https://threadrunner.sparehr.com/mcp`, authentication **OAuth**.
+3. ChatGPT opens a page with a code. DM it to Threadrunner: `connect ABCD-1234`.
+
+Tools: `run_task` (waits up to 45 s, then returns a `task_id`), `get_task`, `status`. Pass a task's `thread_id` to continue the same Claude Code session. DM `disconnect chatgpt` to unlink. Setup page: https://threadrunner.sparehr.com/chatgpt.
+
 ## Host the relay
 
 ```bash
@@ -51,7 +62,7 @@ npx wrangler deploy
 4. Open `https://threadrunner.<subdomain>.workers.dev` and click **Add to Slack**.
 5. To let other workspaces install it: Slack app → **Manage Distribution** → **Activate Public Distribution**.
 
-Bridges default to `RELAY_URL=https://threadrunner.adrian-266.workers.dev`. Set `DEFAULT_RELAY` in `bridge/src/config.ts` to your Worker URL.
+Bridges default to `RELAY_URL=https://threadrunner.sparehr.com`. Set `DEFAULT_RELAY` in `bridge/src/config.ts` to your Worker URL.
 
 ## Security model
 

@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { PermissionMode } from "@anthropic-ai/claude-agent-sdk";
 
-export const DEFAULT_RELAY = "https://threadrunner.adrian-266.workers.dev";
+export const DEFAULT_RELAY = "https://threadrunner.sparehr.com";
 
 export function credentialsPath() {
   return resolve(process.env.CREDENTIALS_FILE ?? "credentials.json");

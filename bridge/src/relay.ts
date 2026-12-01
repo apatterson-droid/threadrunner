@@ -109,6 +109,12 @@ export class RelayConnection {
     });
   }
 
+  /** Fire-and-forget message to the relay, sent once connected (waits up to 2 minutes). */
+  async send(msg: Record<string, unknown>): Promise<void> {
+    await this.waitOpen(120_000);
+    this.ws!.send(JSON.stringify(msg));
+  }
+
   /** Slack Web API call proxied through the relay. Retries rate limits and short disconnects. */
   async slack<T = any>(method: string, args: Record<string, unknown>, attempt = 0): Promise<T> {
     await this.waitOpen(120_000);

@@ -1,6 +1,6 @@
 import { DurableObject } from "cloudflare:workers";
 import { safeEqual, sha256 } from "./crypto";
-import { slackApi, type RelayEvent } from "./slack";
+import { slackApi, type MessageEvent, type RelayEvent } from "./slack";
 import type { Env } from "./index";
 
 /**
@@ -24,6 +24,19 @@ const ALLOWED_METHODS = new Set([
   "conversations.replies",
 ]);
 
+/** A task sent from ChatGPT. It runs as a thread in the owner's DM with Threadrunner. */
+export interface Task {
+  id: string;
+  status: "running" | "done" | "failed";
+  threadTs: string;
+  createdAt: number;
+  finishedAt?: number;
+  result?: string;
+}
+
+const TASK_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+const MAX_RESULT_CHARS = 100_000;
+
 export class Relay extends DurableObject<Env> {
   async pair(teamId: string, userId: string, tokenHash: string) {
     // Re-pairing replaces the old credential and drops any connected bridge.
@@ -43,7 +56,10 @@ export class Relay extends DurableObject<Env> {
   async enqueue(evt: RelayEvent): Promise<"queued" | "dup"> {
     const key = `evt:${evt.id}`;
     if ((await this.ctx.storage.get(key)) || (await this.ctx.storage.get(`done:${evt.id}`))) return "dup";
-    if (evt.kind === "message") await this.allowChannel(evt.channel);
+    if (evt.kind === "message") {
+      await this.allowChannel(evt.channel);
+      if (evt.channelType === "im") await this.ctx.storage.put("dm", evt.channel);
+    }
     await this.ctx.storage.put(key, evt);
     this.broadcast({ type: "event", event: evt });
     return "queued";
@@ -52,6 +68,62 @@ export class Relay extends DurableObject<Env> {
   async status() {
     const pending = await this.ctx.storage.list({ prefix: "evt:" });
     return { paired: await this.isPaired(), bridgesConnected: this.ctx.getWebSockets().length, pending: pending.size };
+  }
+
+  /** Remember the owner's DM with Threadrunner (where ChatGPT tasks run). */
+  async setDm(channel: string) {
+    await this.allowChannel(channel);
+    await this.ctx.storage.put("dm", channel);
+  }
+
+  /**
+   * Start a ChatGPT task: post the prompt into the owner's DM (a new thread, or
+   * a reply in `threadTs` to continue one) and queue it for the bridge like a
+   * Slack message. The bridge sends the final answer back as `task_result`.
+   */
+  async submitTask(prompt: string, threadTs?: string): Promise<{ ok: true; task: Task; bridgeConnected: boolean } | { ok: false; error: string }> {
+    const owner = await this.ctx.storage.get<Owner>("owner");
+    if (!owner) return { ok: false, error: "Threadrunner isn't paired with your computer. Run `npm run pair` in the bridge folder." };
+    const dm = await this.ctx.storage.get<string>("dm");
+    if (!dm) return { ok: false, error: "Send Threadrunner any direct message in Slack once, then try again." };
+    if (threadTs && !(await this.ctx.storage.get(`thread:${threadTs}`))) {
+      return { ok: false, error: "Unknown thread_id. Use a thread_id returned by an earlier task, or leave it out to start a new thread." };
+    }
+    const token = await this.env.TEAM.get(this.env.TEAM.idFromName(owner.teamId)).botToken();
+    if (!token) return { ok: false, error: "Threadrunner is no longer installed in your Slack workspace." };
+
+    const posted = await slackApi(this.env, token, "chat.postMessage", {
+      channel: dm,
+      ...(threadTs ? { thread_ts: threadTs } : {}),
+      text: `*From ChatGPT:*\n${prompt}`,
+      unfurl_links: false,
+    });
+    const ts: string = posted.ts;
+    const thread = threadTs ?? ts;
+    const task: Task = { id: crypto.randomUUID(), status: "running", threadTs: thread, createdAt: Date.now() };
+    await this.ctx.storage.put(`task:${task.id}`, task);
+    await this.ctx.storage.put(`thread:${thread}`, Date.now());
+
+    const evt: MessageEvent = {
+      kind: "message",
+      id: `gpt:${task.id}`,
+      receivedAt: Date.now(),
+      teamId: owner.teamId,
+      channel: dm,
+      channelType: "im",
+      user: owner.userId,
+      text: prompt,
+      ts,
+      threadTs: thread,
+      taskId: task.id,
+    };
+    await this.enqueue(evt);
+    await this.scheduleCleanup();
+    return { ok: true, task, bridgeConnected: this.ctx.getWebSockets().length > 0 };
+  }
+
+  async getTask(id: string): Promise<Task | null> {
+    return (await this.ctx.storage.get<Task>(`task:${id}`)) ?? null;
   }
 
   async fetch(req: Request): Promise<Response> {
@@ -87,6 +159,14 @@ export class Relay extends DurableObject<Env> {
       await this.ctx.storage.delete(`evt:${msg.id}`);
       await this.ctx.storage.put(`done:${msg.id}`, Date.now());
       await this.scheduleCleanup();
+    } else if (msg.type === "task_result" && typeof msg.taskId === "string") {
+      const task = await this.ctx.storage.get<Task>(`task:${msg.taskId}`);
+      if (task && task.status === "running") {
+        task.status = msg.ok ? "done" : "failed";
+        task.result = String(msg.text ?? "").slice(0, MAX_RESULT_CHARS);
+        task.finishedAt = Date.now();
+        await this.ctx.storage.put(`task:${task.id}`, task);
+      }
     } else if (msg.type === "ping") {
       ws.send(JSON.stringify({ type: "pong" }));
     } else if (msg.type === "slack") {
@@ -136,7 +216,16 @@ export class Relay extends DurableObject<Env> {
     const done = await this.ctx.storage.list<number>({ prefix: "done:" });
     const stale = [...done].filter(([, t]) => t < cutoff).map(([k]) => k);
     if (stale.length) await this.ctx.storage.delete(stale);
-    if (done.size > stale.length) await this.scheduleCleanup();
+
+    // ChatGPT tasks and their threads are kept for a week.
+    const taskCutoff = Date.now() - TASK_TTL_MS;
+    const tasks = await this.ctx.storage.list<Task>({ prefix: "task:" });
+    const threads = await this.ctx.storage.list<number>({ prefix: "thread:" });
+    const oldTasks = [...tasks].filter(([, t]) => t.createdAt < taskCutoff).map(([k]) => k);
+    const oldThreads = [...threads].filter(([, t]) => t < taskCutoff).map(([k]) => k);
+    if (oldTasks.length || oldThreads.length) await this.ctx.storage.delete([...oldTasks, ...oldThreads]);
+
+    if (done.size > stale.length || tasks.size > oldTasks.length || threads.size > oldThreads.length) await this.scheduleCleanup();
   }
 
   private async scheduleCleanup() {
