@@ -32,7 +32,7 @@ Checked against Slack's "Submission guidelines and requirements" (docs.slack.dev
 - [x] Post-install success page (`/oauth/callback` → next steps).
 - [x] Privacy policy `/privacy` (**draft**): covers what's collected, how it's used, retention, deletion requests and a contact.
 - [x] Support page `/support` with a 2-business-day response commitment.
-- [ ] Set a real `SUPPORT_EMAIL` in `worker/wrangler.jsonc` and actually monitor it.
+- [x] `SUPPORT_EMAIL` set to help@sparehr.com (2026-11-30). Make sure someone monitors it.
 - [ ] Have the privacy policy reviewed. Add a terms of service if you'll offer one.
 - [ ] Use a custom domain instead of `*.workers.dev` (looks better in review; optional).
 - [x] Success page points at the public repo: `git clone https://github.com/apatterson-droid/threadrunner.git`.

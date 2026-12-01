@@ -14,7 +14,7 @@
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Relay", "Team", "Pairing"] }],
   "vars": {
-    "SUPPORT_EMAIL": "support@example.com"
+    "SUPPORT_EMAIL": "help@sparehr.com"
   },
   "observability": { "enabled": true }
   // Secrets (`npx wrangler secret put <NAME>`):
