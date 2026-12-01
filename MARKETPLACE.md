@@ -12,7 +12,7 @@ Checked against Slack's "Submission guidelines and requirements" (docs.slack.dev
 - [x] Bot tokens stored encrypted, never logged, never sent to bridges or browsers.
 - [x] `app_uninstalled` / `tokens_revoked` delete workspace data and revoke bridges.
 - [x] TLS 1.2+ (Cloudflare default).
-- [ ] Activate **Public Distribution** in the Slack app settings.
+- [x] **Public Distribution** activated (2026-11-30). Any workspace can install via the landing page.
 - [ ] Add at least one more collaborator to the Slack app.
 
 ## Scopes (least privilege; Slack asks why each is needed)
